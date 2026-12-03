@@ -37,6 +37,11 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:
 .lead{font-size:clamp(18px,2vw,21px);margin:0 0 22px;max-width:34em}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--card);text-decoration:none;font-weight:600;font-size:22px;padding:14px 28px;border-radius:18px;box-shadow:0 5px 0 var(--acc);min-height:56px;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--edge)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 6px 0 var(--edge)}
+.story h2{margin-bottom:8px}.story p{margin:0;max-width:40em;color:var(--soft)}
+@media(max-width:720px){.story{grid-template-columns:1fr}}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--soft);font-weight:500}
 .facts b{color:var(--ink)}
 .pic{background:var(--card);border-radius:28px;padding:14px;box-shadow:0 7px 0 var(--edge);transform:rotate(1.2deg)}
@@ -68,11 +73,15 @@ footer{padding:20px 0 34px;color:var(--soft);font-size:14px}
   <div>
     <h1>Entdecke Deutschland!</h1>
     <p class="lead">Lerne die 16 Bundesländer und ihre Hauptstädte – mit einer Karte zum Anklicken, einem Puzzle, einem Silbenrätsel und einer Blitzrunde gegen die Uhr.</p>
-    <a class="btn" href="spiel.html">Spiel starten →</a>
-    <div class="facts"><span><b>16</b> Bundesländer</span><span><b>7</b> Spielarten</span><span>für die <b>4. Klasse</b></span></div>
+    <div class="ctas"><a class="btn" href="spiel.html">Spiel starten →</a><a class="btn alt" href="geschichte.html">Geschichte lesen</a></div>
+    <div class="facts"><span><b>16</b> Bundesländer</span><span><b>7</b> Spielarten</span><span><b>1</b> Geschichte</span><span>für die <b>4. Klasse</b></span></div>
   </div>
   <div class="pic"><img src="bilder/lernkarte.png" width="1344" height="1665" alt="Bunte Deutschlandkarte mit allen 16 Bundesländern und ihren Landeshauptstädten"></div>
 </div>
+
+<section>
+  <div class="story"><div><h2>Paulas große Reise</h2><p>Die Brieftaube Paula fliegt durch alle 16 Bundesländer und bringt jeder Landeshauptstadt eine Einladung zur großen Party in Berlin. Unterwegs erlebt sie lustige Sachen – und am Ende gibt es ein kleines Quiz.</p></div><a class="btn" href="geschichte.html">Geschichte lesen →</a></div>
+</section>
 
 <section>
   <h2>Wähle dein Spiel</h2>
