@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bundesländer-Spiel</title>
+<meta name="description" content="Lernspiel zu den 16 Bundesländern und ihren Hauptstädten für die Grundschule.">
+<link rel="icon" href="bilder/icon-192.png">
+<link rel="apple-touch-icon" href="bilder/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bundesländer">
+<meta name="theme-color" content="#ffd84a">
+<style>
+/* VOICE: fröhlich und klar, für Kinder der 4. Klasse und ihre Eltern
+   IDEA: die Schachtel eines Brettspiels – Deckel mit Karte, darunter die Spielanleitungen
+   PICTURE: die bunte Lernkarte als großes Bild neben dem Start-Knopf
+   COLOUR and TYPE: sonnengelb, Tintenblau, Korallenrot; Fredoka rund
+   LAYOUT: Kopf, Titelband mit Karte, Spielarten als Karten, Ausdrucken, iPad-Tipp */
+@font-face{font-family:Fredoka;font-weight:400;font-display:swap;src:url(fonts/fredoka-400.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-500.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-700.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffd84a,#1b2240);--card:light-dark(#fffdf5,#262f57);--ink:light-dark(#1d2b53,#f4f1e6);
+--soft:light-dark(#5a6488,#b9bfdc);--edge:light-dark(#1d2b53,#0f1430);--acc:#ff5a5f;--blue:#3d7be0;--ok:#2fb36d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 4px;font-weight:700;font-size:20px}
+header img{width:44px;height:44px;border-radius:12px;box-shadow:0 3px 0 var(--edge)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,48px) 0}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.02;margin:0 0 14px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:700}
+.lead{font-size:clamp(18px,2vw,21px);margin:0 0 22px;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--card);text-decoration:none;font-weight:600;font-size:22px;padding:14px 28px;border-radius:18px;box-shadow:0 5px 0 var(--acc);min-height:56px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--soft);font-weight:500}
+.facts b{color:var(--ink)}
+.pic{background:var(--card);border-radius:28px;padding:14px;box-shadow:0 7px 0 var(--edge);transform:rotate(1.2deg)}
+.pic img{display:block;width:100%;height:auto;border-radius:16px}
+section{padding:clamp(24px,4vw,44px) 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:22px;padding:20px;box-shadow:0 5px 0 var(--edge);text-decoration:none;transition:transform .15s}
+a.card:hover{transform:translateY(-3px)}
+.card h3{margin:0;font-size:22px;line-height:1.15}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.lvl{align-self:flex-start;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff}
+.l1{background:var(--ok)}.l2{background:var(--blue)}.l3{background:var(--acc)}
+.go{margin-top:auto;padding-top:10px;font-weight:600}
+.print{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.print img{display:block;width:100%;height:220px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:8px}
+.tip{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 5px 0 var(--edge)}
+.tip ol{margin:8px 0 0;padding-left:22px}
+.tip li{margin:4px 0}
+footer{padding:20px 0 34px;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){.btn,.card{transition:none}}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.pic{transform:none;order:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="bilder/icon-180.png" alt="">Bundesländer-Spiel</header>
+
+<div class="hero">
+  <div>
+    <h1>Entdecke Deutschland!</h1>
+    <p class="lead">Lerne die 16 Bundesländer und ihre Hauptstädte – mit einer Karte zum Anklicken, einem Puzzle, einem Silbenrätsel und einer Blitzrunde gegen die Uhr.</p>
+    <a class="btn" href="spiel.html">Spiel starten →</a>
+    <div class="facts"><span><b>16</b> Bundesländer</span><span><b>7</b> Spielarten</span><span>für die <b>4. Klasse</b></span></div>
+  </div>
+  <div class="pic"><img src="bilder/lernkarte.png" width="1344" height="1665" alt="Bunte Deutschlandkarte mit allen 16 Bundesländern und ihren Landeshauptstädten"></div>
+</div>
+
+<section>
+  <h2>Wähle dein Spiel</h2>
+  <div class="grid" id="modes"></div>
+</section>
+
+<section>
+  <h2>Zum Ausdrucken</h2>
+  <div class="print">
+    <a class="card" href="bilder/lernkarte.png" download="Lernkarte-Bundeslaender.png"><img src="bilder/lernkarte.png" alt="Lernkarte"><h3>Lernkarte</h3><p>Alle Bundesländer und Hauptstädte, bunt beschriftet.</p><span class="go">Herunterladen ↓</span></a>
+    <a class="card" href="bilder/stumme-karte.png" download="Stumme-Karte-Bundeslaender.png"><img src="bilder/stumme-karte.png" alt="Stumme Karte"><h3>Stumme Karte</h3><p>Mit Buchstaben A bis P – zum Ausfüllen und Ausmalen.</p><span class="go">Herunterladen ↓</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="tip">
+    <h2 style="margin-bottom:6px">Auf dem iPad wie eine App</h2>
+    <ol>
+      <li>Diese Seite in <b>Safari</b> öffnen.</li>
+      <li>Auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil nach oben).</li>
+      <li><b>„Zum Home-Bildschirm“</b> wählen – fertig! Das Spiel hat jetzt ein eigenes Symbol.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>Ein Lernspiel für die Grundschule · Kartengrundlage: <a href="https://github.com/isellsoap/deutschlandGeoJSON">deutschlandGeoJSON</a></footer>
+</div>
+<script>
+{
+const M=[
+ ['ent','Entdecken','leicht','l1','Tippe auf ein Bundesland und erfahre seinen Namen, die Hauptstadt und etwas Spannendes darüber.'],
+ ['land','Wo liegt das Land?','leicht','l1','Ein Bundesland wird genannt – finde es auf der Karte.'],
+ ['haupt','Hauptstadt-Quiz','mittel','l2','Ein Land leuchtet blau. Welche von vier Städten ist seine Hauptstadt?'],
+ ['stadt','Wo liegt die Stadt?','mittel','l2','Eine Hauptstadt wird genannt – zu welchem Bundesland gehört sie?'],
+ ['puz','Puzzle','mittel','l2','Ziehe die bunten Teile an ihren Platz und setze Deutschland zusammen.'],
+ ['silb','Silbenrätsel','schwer','l3','Setze Land und Hauptstadt aus Silben zusammen – Vorsicht, falsche Silben sind dabei!'],
+ ['blitz','Blitzrunde','schwer','l3','60 Sekunden: Wie viele Bundesländer findest du?']
+];
+const g=document.getElementById('modes');
+M.forEach(([id,t,l,c,d])=>{const a=document.createElement('a');a.className='card';a.href='spiel.html#'+id;
+  a.innerHTML=`<span class="lvl ${c}"></span><h3></h3><p></p><span class="go">Spielen →</span>`;
+  a.querySelector('.lvl').textContent=l;a.querySelector('h3').textContent=t;a.querySelector('p').textContent=d;g.appendChild(a)});
+}
+</script>
+</body>
+</html>
