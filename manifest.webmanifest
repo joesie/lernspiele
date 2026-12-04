@@ -1,6 +1,6 @@
 {
-  "name": "Bundesländer-Spiel",
-  "short_name": "Bundesländer",
+  "name": "Lernspiele",
+  "short_name": "Lernspiele",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#ffd84a",

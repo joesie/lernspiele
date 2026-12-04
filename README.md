@@ -1,8 +1,7 @@
-# Bundesländer-Spiel
+# Lernspiele für die 4. Klasse
 
-Ein Lernspiel für die 4. Klasse: die 16 Bundesländer und ihre Landeshauptstädte.
-Sieben Spielarten: Entdecken, Wo liegt das Land?, Hauptstadt-Quiz, Wo liegt die Stadt?,
-Puzzle, Silbenrätsel und Blitzrunde. Dazu Karten zum Ausdrucken.
+- **Sachkunde – Die 16 Bundesländer:** sieben Spielarten, die Geschichte „Paulas große Reise“ und Karten zum Ausdrucken.
+- **Deutsch – Der Unfallbericht:** die 5 W-Fragen, vier Übungen und eine Schreibwerkstatt mit vier lustigen Unfallbildern, Musterberichten und Druckvorlagen.
 
 Die Website besteht nur aus statischen Dateien und lädt nichts aus dem Internet nach.
 
@@ -10,8 +9,11 @@ Die Website besteht nur aus statischen Dateien und lädt nichts aus dem Internet
 
 | Datei | Wozu |
 | --- | --- |
-| `index.html` | Startseite |
-| `spiel.html` | Das Spiel (`spiel.html#puz` startet direkt das Puzzle usw.) |
+| `index.html` | Übersicht mit beiden Fächern |
+| `bundeslaender.html` | Startseite Sachkunde: Bundesländer |
+| `spiel.html` | Das Bundesländer-Spiel (`spiel.html#puz` startet direkt das Puzzle usw.) |
+| `geschichte.html` | Geschichte „Paulas große Reise“ |
+| `unfallbericht.html` | Deutsch: Unfallbericht (Übungen und Schreibwerkstatt) |
 | `bilder/` | Karten zum Ausdrucken und App-Symbole |
 | `fonts/` | Schrift Fredoka (SIL Open Font License) |
 | `manifest.webmanifest` | Damit das Spiel auf dem Home-Bildschirm wie eine App wirkt |
